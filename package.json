@@ -1,0 +1,89 @@
+{
+  "name": "sculta-3d",
+  "version": "0.4.6",
+  "description": "Lightweight pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, ~0.8 MB WASM library, and MCP server.",
+  "license": "GPL-3.0-or-later",
+  "author": "wrong-nebula",
+  "type": "module",
+  "main": "./lib/index.mjs",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "workerd": "./lib/workerd.mjs",
+      "edge-light": "./lib/edge.mjs",
+      "fastly": "./lib/edge.mjs",
+      "browser": "./lib/edge.mjs",
+      "node": "./lib/index.mjs",
+      "default": "./lib/index.mjs"
+    },
+    "./edge": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/edge.mjs"
+    },
+    "./workerd": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/workerd.mjs"
+    },
+    "./sculta.wasm": {
+      "types": "./lib/wasm.d.ts",
+      "default": "./wasm/sculta.wasm"
+    },
+    "./wasm": {
+      "types": "./lib/wasm.d.ts",
+      "default": "./wasm/sculta.wasm"
+    },
+    "./wasm/sculta.wasm": "./wasm/sculta.wasm"
+  },
+  "bin": {
+    "sculta": "bin/sculta.mjs",
+    "sculta-3d": "bin/sculta.mjs",
+    "sculta-mcp": "bin/sculta-mcp.mjs",
+    "sculta-3d-mcp": "bin/sculta-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "docs/",
+    "wasm/sculta.wasm",
+    "grammar/sculta_pipe.gbnf",
+    "SKILL.md",
+    "AGENTS.md",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:wasm": "RUSTFLAGS=\"--remap-path-prefix=$HOME=/home -C target-feature=+simd128\" cargo build --locked --profile wasm-release --target wasm32-unknown-unknown -p sculta-wasm && mkdir -p wasm && cp target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm wasm/sculta.wasm && (command -v wasm-opt >/dev/null 2>&1 && wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int wasm/sculta.wasm -o wasm/sculta.wasm || true)",
+    "test": "node tests/npm_smoke.mjs"
+  },
+  "keywords": [
+    "3d",
+    "cad",
+    "brep",
+    "csg",
+    "blender",
+    "mcp",
+    "ai-agents",
+    "llm",
+    "glb",
+    "step",
+    "3mf",
+    "stl",
+    "wasm",
+    "rust",
+    "sculta"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wrong-nebula/sculta.git"
+  },
+  "homepage": "https://github.com/wrong-nebula/sculta#readme",
+  "bugs": {
+    "url": "https://github.com/wrong-nebula/sculta/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}
